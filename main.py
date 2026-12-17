@@ -20,7 +20,6 @@ if os.path.exists(local_cert):
         with open(certifi.where(), "rb") as f1, open(combined_ca, "wb") as out:
             out.write(f1.read() + b"\n" + pem_cert + b"\n")
 
-        # Проверяем, что получившийся файл валиден для OpenSSL
         SSL_CONTEXT = ssl.create_default_context(cafile=combined_ca)
         print("✅ Сертификат Минцифры успешно подключен")
     except Exception as e:
@@ -29,7 +28,6 @@ if os.path.exists(local_cert):
 else:
     print("⚠️ Файл russian_trusted_root_ca.cer не найден, проверка SSL отключена")
 
-# Подменяем SSL на уровне транспорта httpx
 _old_transport_init = httpx.AsyncHTTPTransport.__init__
 
 def _new_transport_init(self, *args, **kwargs):
@@ -42,7 +40,7 @@ import asyncio
 from maxbot.bot import Bot
 from maxbot.dispatcher import Dispatcher
 
-from handlers import start, menu
+from handlers import start, menu, support
 
 BOT_TOKEN = os.getenv("MAX_BOT_TOKEN") or os.getenv("MAX_TOKEN") or os.getenv("BOT_TOKEN")
 
@@ -56,6 +54,7 @@ dp = Dispatcher(bot)
 
 start.register(dp, bot)
 menu.register(dp, bot)
+support.register(dp, bot)
 
 if __name__ == "__main__":
     asyncio.run(dp.run_polling())
