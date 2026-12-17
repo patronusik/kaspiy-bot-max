@@ -1,5 +1,5 @@
 from maxbot.types import InlineKeyboardMarkup, InlineKeyboardButton
-from config import CHANNEL_URL, SITE_URL, FORM_URL
+from config import SITE_URL, FORM_URL
 
 # --- ГЛАВНОЕ МЕНЮ ---
 main_menu_kb = InlineKeyboardMarkup(inline_keyboard=[
